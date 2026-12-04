@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DermaAI — Login (Sage Theme)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#6C7854; --primary-dark:#505A42; --sage:#EDF0E7;
+    --bg:#FFFFFF; --surface:#FFFFFF; --muted-surface:#F0F0F0;
+    --text:#2C302A; --text-2:#555B50; --muted:#8A8F85;
+    --border:#E7E7E7; --danger:#B3403A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#E7E8E2;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 20px 64px;
+    background:radial-gradient(900px 520px at 12% 0%,rgba(108,120,84,.14),transparent 62%),
+      radial-gradient(900px 520px at 88% 6%,rgba(140,154,124,.20),transparent 62%),#E7E8E2}
+  .stage{display:flex;align-items:center;gap:10px;margin-bottom:20px;color:#6F7568;font-size:13px}
+  .stage .dot{width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px rgba(108,120,84,.14)}
+  .stage b{color:var(--text);font-weight:700}
+
+  .phone{position:relative;width:390px;border-radius:48px;padding:10px;
+    background:linear-gradient(160deg,#fff,#d8dbd1 40%,#f2f3ee 78%,#cfd3c8);
+    box-shadow:0 0 0 1px rgba(29,32,25,.10),0 36px 80px rgba(46,53,36,.22),0 10px 26px rgba(46,53,36,.12)}
+  .screen{position:relative;border-radius:39px;overflow:hidden;background:var(--bg);min-height:780px}
+  .punch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;
+    background:#101210;box-shadow:0 0 0 2px #f2f3ee,inset 0 0 3px #3a3f35;z-index:30}
+
+  .hero{position:relative;padding:58px 24px 66px;text-align:center;
+    background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+    border-radius:0 0 34px 34px;color:#fff}
+  .hero .logo{width:78px;height:78px;margin:0 auto 16px;border-radius:50%;
+    background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center}
+  .hero .logo svg{width:38px;height:38px}
+  .hero h1{font-size:26px;font-weight:700;letter-spacing:.5px}
+  .hero p{margin-top:6px;font-size:12.5px;line-height:1.7;opacity:.85}
+
+  .form{margin:-34px 22px 0;background:var(--surface);border:1px solid var(--border);border-radius:24px;
+    padding:26px 22px 22px;box-shadow:0 10px 24px rgba(0,0,0,.08);position:relative;z-index:5}
+  .form h2{text-align:center;font-size:20px;font-weight:700}
+  .form .sub{text-align:center;font-size:13px;color:var(--muted);margin-top:6px;margin-bottom:26px}
+
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px}
+  .input{display:flex;align-items:center;gap:10px;height:52px;border:1px solid var(--border);border-radius:10px;
+    padding:0 14px;background:#fff;color:var(--text-2)}
+  .input svg{width:19px;height:19px;color:var(--muted);flex:none}
+  .input span{font-size:14px;color:var(--text-2)}
+  .forgot{display:block;text-align:left;font-size:12.5px;color:var(--primary);font-weight:600;margin:2px 0 0;padding:4px 0}
+
+  .btn{height:52px;width:100%;border:none;border-radius:12px;background:var(--primary);color:#fff;
+    font-family:inherit;font-size:16px;font-weight:600;margin-top:14px;box-shadow:0 6px 14px rgba(80,90,66,.12)}
+
+  .or{display:flex;align-items:center;gap:12px;margin:22px 0 6px;color:var(--muted);font-size:12px}
+  .or i{flex:1;height:1px;background:var(--border);display:block}
+
+  .foot{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:14px;font-size:13px;color:var(--text-2)}
+  .foot a{color:var(--primary);font-weight:700;text-decoration:none}
+
+  .homebar{height:26px;display:grid;place-items:center;padding-bottom:8px;margin-top:8px}
+  .homebar span{width:128px;height:4px;border-radius:4px;background:rgba(29,32,25,.24)}
+  .hint{margin-top:22px;color:#7C8274;font-size:12px;text-align:center;line-height:1.8}
+  .hint b{color:var(--text);font-weight:600}
+</style>
+</head>
+<body>
+  <div class="stage"><span class="dot"></span> معاينة شاشة <b>LoginScreen</b> — الثيم الجديد</div>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="punch"></div>
+
+      <div class="hero">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c0-7 3-12 8-14-1 8-4 12-8 14z"/>
+            <path d="M12 21C12 14 9 9 4 7c1 8 4 12 8 14z"/>
+            <path d="M12 21v-6"/>
+          </svg>
+        </div>
+        <h1>DermaAI</h1>
+        <p>فحص أولي لصحة الجلد بمساعدة الذكاء الاصطناعي</p>
+      </div>
+
+      <div class="form">
+        <h2>تسجيل الدخول بالبريد</h2>
+        <div class="sub">سجّل دخولك لمتابعة فحوصاتك</div>
+
+        <div class="field">
+          <label>البريد الإلكتروني</label>
+          <div class="input">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <span>you@example.com</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>كلمة السر</label>
+          <div class="input">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <span>••••••••</span>
+          </div>
+        </div>
+
+        <a class="forgot" href="#">نسيت كلمة السر؟</a>
+
+        <button class="btn">تسجيل الدخول</button>
+
+        <div class="or"><i></i>أو<i></i></div>
+
+        <div class="foot">ما عندك حساب؟ <a href="#">سجّل حساب</a></div>
+      </div>
+
+      <div class="homebar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="hint">خلفية بيضاء + هيدر زيتوني متدرج <b>#505A42 → #6C7854</b> + بطاقة نموذج بيضاء بحدود رفيعة<br>أزرار زيتونية صلبة وحقول بيضاء بحدود <b>#E7E7E7</b></div>
+</body>
+</html>

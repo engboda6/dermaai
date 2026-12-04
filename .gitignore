@@ -1,0 +1,21 @@
+# Python / ML Training Environment & Temp Artifacts
+training/.venv/
+training/__pycache__/
+training/backup/
+training/output/smoke_test.tflite
+training/output/best_model.keras
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Flutter / Android / IDE Build Artifacts
+dermaai/build/
+dermaai/.dart_tool/
+dermaai/.idea/
+dermaai/android/.gradle/
+dermaai/android/local.properties
+dermaai/ios/Pods/
+dermaai/ios/.symlinks/
+dermaai/windows/flutter/ephemeral/
+dermaai/linux/flutter/ephemeral/
+dermaai/macos/Flutter/ephemeral/

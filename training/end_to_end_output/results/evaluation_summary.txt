@@ -1,0 +1,47 @@
+====================================================================
+           HAM10000 EfficientNet-B0 Evaluation Report               
+====================================================================
+Checkpoint        : d:\dermaai\training\end_to_end_output\best_efficientnet_b0_ham10000.pth (Stage 2 Ep 25)
+Device            : cuda
+
+--- 1. Dataset & Leakage Verification ---
+Train Samples     : 8011 (5975 unique lesions)
+Val Samples       : 1002 (748 unique lesions)
+Test Samples      : 1002 (747 unique lesions)
+Lesion ID Overlap : 0 across Train / Val / Test (Verified)
+
+--- 2. Headline Metrics Comparison ---
+Best Val Accuracy          : 85.43% (Macro F1: 0.7763)
+Final Train Accuracy       : 95.61%
+Standard Test Accuracy     : 82.73%
+4x TTA Test Accuracy       : 83.83%
+Overfitting Gap (Train-TTA): +11.77%
+4x TTA Macro F1-Score      : 0.7261
+4x TTA Weighted F1-Score   : 0.8445
+4x TTA Macro ROC-AUC (OvR) : 0.9242
+Melanoma (mel) Sensitivity : 70.27%
+
+--- 3. Full Per-Class Classification Table (4x TTA Test Set) ---
+class  precision  recall_sensitivity  specificity  f1_score  roc_auc  support
+akiec     0.6136              0.8182       0.9825    0.7013   0.9140       33
+  bcc     0.7541              0.9020       0.9842    0.8214   0.9703       51
+  bkl     0.8105              0.7000       0.9798    0.7512   0.9104      110
+   df     0.6667              0.5455       0.9970    0.6000   0.8947       11
+  mel     0.5379              0.7027       0.9248    0.6094   0.9127      111
+   nv     0.9488              0.8838       0.9033    0.9151   0.9498      671
+ vasc     0.5652              0.8667       0.9899    0.6842   0.9175       15
+
+--- 4. Sklearn Classification Report ---
+              precision    recall  f1-score   support
+
+       akiec     0.6136    0.8182    0.7013        33
+         bcc     0.7541    0.9020    0.8214        51
+         bkl     0.8105    0.7000    0.7512       110
+          df     0.6667    0.5455    0.6000        11
+         mel     0.5379    0.7027    0.6094       111
+          nv     0.9488    0.8838    0.9151       671
+        vasc     0.5652    0.8667    0.6842        15
+
+    accuracy                         0.8383      1002
+   macro avg     0.6996    0.7741    0.7261      1002
+weighted avg     0.8583    0.8383    0.8445      1002

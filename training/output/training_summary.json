@@ -1,0 +1,14 @@
+{
+  "class_names": [
+    "Actinic Keratosis",
+    "Basal Cell Carcinoma",
+    "Benign Keratosis",
+    "Dermatofibroma",
+    "Melanocytic Nevus",
+    "Melanoma",
+    "Vascular Lesion"
+  ],
+  "train_samples": 8011,
+  "val_samples": 2004,
+  "val_accuracy": 0.7624750499001997
+}

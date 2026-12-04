@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "17120244772",
+    "project_id": "dermaai-b1cf1",
+    "storage_bucket": "dermaai-b1cf1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:17120244772:android:6af19a8206f9af47a254b1",
+        "android_client_info": {
+          "package_name": "com.example.dermaai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCe7uwe5K-D53BwMQsYKlqA8fngs-_XZE0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

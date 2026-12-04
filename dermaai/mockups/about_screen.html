@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DermaAI — About Screen (Sage Theme)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #6C7854;
+    --primary-dark: #4C573A;
+    --secondary: #9CA890;
+    --sage-tint: #E7EADF;
+    --bg: #EEEEEE;
+    --surface: #FFFFFF;
+    --surface-muted: #F4F5F1;
+    --text: #1D2019;
+    --text-2: #4F5448;
+    --muted: #767C6E;
+    --border: #E1E3DA;
+    --outline: #C6CBBC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: #E7E8E2;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 44px 20px 64px;
+    background:
+      radial-gradient(900px 520px at 12% 0%, rgba(108,120,84,0.14), transparent 62%),
+      radial-gradient(900px 520px at 88% 6%, rgba(156,168,144,0.20), transparent 62%),
+      #E7E8E2;
+  }
+
+  .stage-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: #6F7568;
+    font-size: 13px;
+    letter-spacing: .3px;
+  }
+  .stage-label .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 4px rgba(108,120,84,0.14);
+  }
+  .stage-label b { color: var(--text); font-weight: 700; }
+
+  /* ================= Phone ================= */
+  .phone {
+    position: relative;
+    width: 390px;
+    border-radius: 48px;
+    padding: 10px;
+    background: linear-gradient(160deg, #ffffff, #d8dbd1 40%, #f2f3ee 78%, #cfd3c8);
+    box-shadow:
+      0 0 0 1px rgba(29,32,25,0.10),
+      0 36px 80px rgba(46,53,36,0.22),
+      0 10px 26px rgba(46,53,36,0.12);
+  }
+
+  .screen {
+    position: relative;
+    border-radius: 39px;
+    overflow: hidden;
+    background:
+      radial-gradient(520px 260px at 50% -60px, rgba(108,120,84,0.10), transparent 70%),
+      radial-gradient(420px 220px at 100% 0%, rgba(156,168,144,0.14), transparent 70%),
+      var(--bg);
+  }
+
+  /* punch hole */
+  .punch {
+    position: absolute;
+    top: 12px; left: 50%;
+    transform: translateX(-50%);
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #101210;
+    box-shadow: 0 0 0 2px #f2f3ee, inset 0 0 3px #3a3f35;
+    z-index: 20;
+  }
+
+  /* status bar */
+  .status {
+    height: 46px;
+    padding: 0 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    position: relative;
+    z-index: 10;
+  }
+  .status .icons { display: flex; align-items: center; gap: 6px; }
+  .status svg { display: block; }
+
+  /* app bar */
+  .appbar {
+    height: 56px;
+    padding: 0 10px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    z-index: 10;
+  }
+  .back {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    background: transparent;
+  }
+  .appbar h1 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: .2px;
+  }
+
+  /* content */
+  .content {
+    padding: 8px 20px 34px;
+  }
+
+  /* hero / logo */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 0 4px;
+  }
+  .logo {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--sage-tint);
+    position: relative;
+    box-shadow: 0 8px 24px rgba(108,120,84,0.18);
+  }
+  .logo::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(from 180deg, rgba(108,120,84,.65), rgba(156,168,144,.55), rgba(108,120,84,.65));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    opacity: .7;
+  }
+  .logo svg { width: 40px; height: 40px; color: var(--primary); }
+
+  .app-name {
+    margin-top: 14px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .tagline {
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: .2px;
+    direction: ltr;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+  }
+
+  /* cards */
+  .card {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 16px;
+    box-shadow: 0 10px 26px rgba(76,87,58,0.07);
+  }
+  .card:first-of-type { margin-top: 30px; }
+
+  .card h2 {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card h2::before {
+    content: "";
+    width: 3px; height: 15px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--primary), var(--secondary));
+    display: inline-block;
+  }
+  .card p {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--text-2);
+    text-align: justify;
+  }
+
+  /* home indicator */
+  .home-bar {
+    height: 26px;
+    display: grid;
+    place-items: center;
+    padding-bottom: 8px;
+  }
+  .home-bar span {
+    width: 128px; height: 4px;
+    border-radius: 4px;
+    background: rgba(29,32,25,0.24);
+  }
+
+  .hint {
+    margin-top: 24px;
+    color: #7C8274;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.8;
+  }
+  .hint b { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+
+  <div class="stage-label"><span class="dot"></span> معاينة شاشة <b>AboutScreen</b> — الثيم الجديد</div>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="punch"></div>
+
+      <!-- Status bar -->
+      <div class="status">
+        <span>9:41</span>
+        <span class="icons">
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="8" width="2.6" height="4" rx="1"/><rect x="4.4" y="5.5" width="2.6" height="6.5" rx="1"/><rect x="8.8" y="3" width="2.6" height="9" rx="1"/><rect x="13.2" y="0" width="2.6" height="12" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4 6.7a6 6 0 0 1 8 0"/><path d="M6.4 9.1a2.8 2.8 0 0 1 3.2 0"/><circle cx="8" cy="10.6" r=".7" fill="currentColor" stroke="none"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.6" y="0.6" width="21" height="10.8" rx="3" stroke="currentColor" stroke-opacity=".45"/><rect x="2.4" y="2.4" width="16.4" height="7.2" rx="1.6" fill="currentColor"/><path d="M23.2 4.2v3.6a2 2 0 0 0 0-3.6z" fill="currentColor" fill-opacity=".55"/></svg>
+        </span>
+      </div>
+
+      <!-- AppBar -->
+      <div class="appbar">
+        <div class="back" aria-label="رجوع">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+        <h1>عن DermaAI</h1>
+      </div>
+
+      <div class="content">
+        <!-- Hero -->
+        <div class="hero">
+          <div class="logo">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6a7 7 0 0 0 4.5 4.5L24 14l-5.6 1.9a7 7 0 0 0-4.5 4.5L12 26l-1.9-5.6a7 7 0 0 0-4.5-4.5L0 14l5.6-1.9a7 7 0 0 0 4.5-4.5L12 2z" transform="translate(0 -2)"/></svg>
+          </div>
+          <div class="app-name">DermaAI</div>
+          <div class="tagline">AI-Powered Skin Health Assistant</div>
+        </div>
+
+        <!-- About project -->
+        <div class="card">
+          <h2>عن المشروع</h2>
+          <p>
+            DermaAI هو مشروع تخرج بعنوان "AI-Powered Mobile System for Preliminary
+            Skin Cancer Screening and Skin Lesion Classification Using Deep Learning"،
+            مقدّم استكمالاً لمتطلبات الحصول على درجة البكالوريوس في علوم الحاسب ونظم المعلومات.
+            <br><br>
+            التطبيق مخصص للفحص الأولي التوعوي فقط، ولا يُغني عن استشارة طبيب جلدية مختص.
+          </p>
+        </div>
+      </div>
+
+      <div class="home-bar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="hint">الثيم الجديد: خلفية فاتحة + أسطح بيضاء + لون أساسي زيتوني <b>#6C7854</b><br>مطبّق على شاشة About وباقي شاشات التطبيق</div>
+
+</body>
+</html>
